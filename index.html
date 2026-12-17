@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
 <title>The View Bar Southampton — Sunday Carvery, Function Room Hire &amp; Live Sports</title>
-<meta name="description" content="The View Bar at Southampton Sports Centre — Sunday carvery, a large function room for hire, live sports and a beer garden. 94% recommended across 378 reviews. Check your function date online." />
+<meta name="description" content="The View Bar at Southampton Sports Centre — Sunday carvery, a large function room for hire, live sports and a beer garden. Check your function date online." />
 <meta name="theme-color" content="#14100b" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +19,9 @@
     --rad:14px; --rad-lg:22px; --max:1180px; --shadow:0 30px 60px -32px rgba(0,0,0,.7);
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  .concept-bar{position:fixed;left:0;right:0;bottom:0;z-index:2000;background:#14141a;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-weight:600;font-size:12px;line-height:1.35;text-align:center;padding:9px 16px;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+  .concept-bar b{color:#ffd166;font-weight:700}
+  body{padding-bottom:48px}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{background:var(--ink);color:var(--cream);font-family:"Jost",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -143,10 +147,14 @@
   .msheet nav{display:flex;flex-direction:column;gap:.2rem;margin-top:2rem}
   .msheet nav a{font-family:"Playfair Display",serif;font-size:1.9rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
   .mclose{background:none;border:1px solid var(--line);border-radius:10px;width:46px;height:46px;color:var(--cream);cursor:pointer}
+
+  /* uniform nav CTA sizing */
+  header.nav .btn{padding:.62em 1.25em;font-size:.82rem;line-height:1.1;white-space:nowrap}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.remove('no-js');</script>
+<div class="concept-bar">Design concept by <b>Ahsan Saleem</b> &middot; Not the official The View Bar Southampton website.</div>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
@@ -181,7 +189,7 @@
 <main id="top">
   <section class="hero">
     <div class="wrap hero-in">
-      <div class="reveal"><span class="stars">★★★★★</span><div class="rev">94% recommended · 378 reviews</div></div>
+      <div class="reveal"><span class="stars">★★★★★</span><div class="rev">A proper Southampton local</div></div>
       <h1 class="reveal">Come and enjoy <em>the view</em>.</h1>
       <p class="lead reveal">A proper local welcome at Southampton Sports Centre — famous Sunday carvery, a large function room for every celebration, live sport on the big screens and a sunny beer garden.</p>
       <div class="hero-cta reveal">
@@ -304,7 +312,7 @@
           <div class="hr"><span>Live sport</span><b>All major fixtures</b></div>
           <div class="hr"><span>Function room</span><b>Hire available</b></div>
           <div class="hr"><span>Price range</span><b>££ · great value</b></div>
-          <div class="hr"><span>Rating</span><b>94% · 378 reviews</b></div>
+          <div class="hr"><span>Sunday</span><b>Carvery served</b></div>
           <a href="#functions" class="btn btn-amber" style="width:100%;justify-content:center;margin-top:1.2rem">Enquire about hire →</a>
         </div>
       </div>
@@ -331,7 +339,7 @@
     </div>
     <div class="f-bottom">
       <span>© 2026 The View Bar Southampton.</span>
-      <span>Southampton · 94% recommended</span>
+      <span>Southampton Sports Centre</span>
     </div>
   </div>
 </footer>
@@ -353,7 +361,7 @@
     if(!fd.value){out.classList.remove('on');return;}
     var d=new Date(fd.value+'T00:00');
     var day=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-    out.innerHTML='✓ Great — <b>'+day+'</b> looks available. Send your details and we’ll confirm &amp; hold the date for you.';
+    out.innerHTML='✓ Sample availability (demo) for <b>'+day+'</b>. This is a concept site — contact the venue to confirm.';
     out.classList.add('on');
   }
   fd.addEventListener('change',checkDate);
@@ -362,9 +370,9 @@
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!form.checkValidity()){form.reportValidity();return;}
-    out.innerHTML='✓ Request sent! We’ll be in touch shortly to confirm your function room booking.';
+    out.innerHTML='Demo only. No request was sent. Please contact the venue directly.';
     out.classList.add('on');
-    form.querySelector('button[type="submit"]').textContent='Request sent — we’ll be in touch';
+    form.querySelector('button[type="submit"]').textContent='Demo — not sent';
     out.scrollIntoView({behavior:'smooth',block:'center'});
   });
 
